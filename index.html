@@ -1,610 +1,1132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>YOUR BOSS NAME | Civil Engineer & Project Manager</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b0f14;
-      color: #fff;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* NAVBAR */
-    nav {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      z-index: 1000;
-      background: rgba(11,15,20,.88);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-
-    .nav-inner {
-      max-width: 1200px;
-      margin: auto;
-      height: 78px;
-      padding: 0 25px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .brand img {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .menu {
-      display: flex;
-      gap: 30px;
-      list-style: none;
-    }
-
-    .menu a {
-      color: #d7d7d7;
-      font-size: 14px;
-      transition: .3s;
-    }
-
-    .menu a:hover {
-      color: #f5b942;
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      padding: 150px 25px 80px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(7,10,14,.98), rgba(7,10,14,.72)),
-        radial-gradient(circle at 80% 30%, #493914, transparent 35%);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero:after {
-      content: "";
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      right: -180px;
-      bottom: -220px;
-      border: 1px solid rgba(245,185,66,.25);
-      border-radius: 50%;
-      box-shadow:
-        0 0 0 70px rgba(245,185,66,.03),
-        0 0 0 140px rgba(245,185,66,.02);
-    }
-
-    .hero-content {
-      max-width: 1200px;
-      width: 100%;
-      margin: auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 9px 16px;
-      border: 1px solid rgba(245,185,66,.4);
-      color: #f5b942;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(48px, 7vw, 88px);
-      line-height: 1;
-      max-width: 900px;
-      margin-bottom: 25px;
-    }
-
-    h1 span {
-      color: #f5b942;
-    }
-
-    .hero p {
-      max-width: 650px;
-      color: #b9c0c8;
-      font-size: 18px;
-      margin-bottom: 35px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 14px 25px;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 14px;
-      transition: .3s;
-      display: inline-block;
-    }
-
-    .primary {
-      background: #f5b942;
-      color: #101010;
-    }
-
-    .primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(245,185,66,.2);
-    }
-
-    .outline {
-      border: 1px solid #39414b;
-      color: #fff;
-    }
-
-    .outline:hover {
-      border-color: #f5b942;
-      color: #f5b942;
-    }
-
-    /* COMMON */
-    section {
-      padding: 100px 25px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    .section-title {
-      margin-bottom: 50px;
-    }
-
-    .section-title small {
-      color: #f5b942;
-      letter-spacing: 3px;
-      font-weight: bold;
-    }
-
-    .section-title h2 {
-      font-size: 42px;
-      margin-top: 8px;
-    }
-
-    .section-title p {
-      color: #929aa3;
-      max-width: 650px;
-      margin-top: 10px;
-    }
-
-    /* ABOUT */
-    .about {
-      background: #10151b;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .about-card {
-      border: 1px solid #242b33;
-      background: #0c1116;
-      padding: 40px;
-      border-radius: 18px;
-      position: relative;
-    }
-
-    .about-card:before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 25px;
-      height: 70px;
-      width: 4px;
-      background: #f5b942;
-    }
-
-    .about-card p {
-      color: #aeb6bf;
-      margin-bottom: 20px;
-    }
-
-    .signature {
-      color: #f5b942;
-      font-size: 18px;
-      font-weight: bold;
-    }
-
-    /* STATS */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 18px;
-      margin-top: 45px;
-    }
-
-    .stat {
-      background: #111820;
-      border: 1px solid #252e38;
-      padding: 28px 20px;
-      text-align: center;
-      border-radius: 14px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 35px;
-      color: #f5b942;
-    }
-
-    .stat span {
-      color: #89929d;
-      font-size: 13px;
-    }
-
-    /* EXPERTISE */
-    .expertise-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 20px;
-    }
-
-    .expertise {
-      padding: 32px;
-      background: #11161c;
-      border: 1px solid #242c34;
-      border-radius: 16px;
-      transition: .3s;
-    }
-
-    .expertise:hover {
-      transform: translateY(-7px);
-      border-color: #f5b942;
-    }
-
-    .icon {
-      font-size: 32px;
-      margin-bottom: 20px;
-    }
-
-    .expertise h3 {
-      margin-bottom: 10px;
-    }
-
-    .expertise p {
-      color: #89929c;
-      font-size: 14px;
-    }
-
-    /* PROJECTS */
-    .projects {
-      background: #10151b;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 22px;
-    }
-
-    .project {
-      min-height: 290px;
-      border-radius: 17px;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid #293039;
-      background:
-        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)),
-        linear-gradient(135deg,#27313b,#11161c);
-      display: flex;
-      align-items: flex-end;
-      padding: 25px;
-    }
-
-    .project:nth-child(2) {
-      background:
-        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)),
-        linear-gradient(135deg,#3c3527,#11161c);
-    }
-
-    .project:nth-child(3) {
-      background:
-        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)),
-        linear-gradient(135deg,#293a36,#11161c);
-    }
-
-    .project h3 {
-      margin-bottom: 5px;
-    }
-
-    .project p {
-      color: #adb4bb;
-      font-size: 13px;
-    }
-
-    /* PROCESS */
-    .process {
-      display: grid;
-      grid-template-columns: repeat(4,1fr);
-      gap: 20px;
-    }
-
-    .step {
-      border-top: 2px solid #f5b942;
-      padding-top: 20px;
-    }
-
-    .step-number {
-      color: #f5b942;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    .step h3 {
-      margin: 10px 0;
-    }
-
-    .step p {
-      color: #8f98a2;
-      font-size: 14px;
-    }
-
-    /* CONTACT */
-    .contact {
-      background: #10151b;
-    }
-
-    .contact-box {
-      border: 1px solid #2a323b;
-      border-radius: 20px;
-      padding: 55px;
-      background: linear-gradient(135deg,#141b22,#0d1217);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .contact-box h2 {
-      font-size: 40px;
-      margin-bottom: 10px;
-    }
-
-    .contact-box p {
-      color: #9099a2;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 30px 25px;
-      background: #080b0f;
-      border-top: 1px solid #1d232a;
-      text-align: center;
-      color: #69727c;
-      font-size: 13px;
-    }
-
-    /* MOBILE */
-    @media(max-width: 800px) {
-      .menu {
-        display: none;
-      }
-
-      .about-grid,
-      .expertise-grid,
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stats {
-        grid-template-columns: repeat(2,1fr);
-      }
-
-      .process {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .contact-box {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 35px;
-      }
-
-      .contact-box h2 {
-        font-size: 30px;
-      }
-    }
-
-    @media(max-width: 500px) {
-      .stats,
-      .process {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 75px 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rakesh Yadav | Manager - Civil Engineering & Project Management</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --gold:#d9a441;
+    --gold2:#f2c66d;
+    --dark:#07090c;
+    --dark2:#0d1116;
+    --card:#11161d;
+    --line:rgba(255,255,255,.09);
+    --muted:#98a1ad;
+    --white:#f5f6f8;
+}
+
+body{
+    background:var(--dark);
+    color:var(--white);
+    font-family:Inter,Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(7,9,12,.78);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+}
+
+.nav{
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+
+.logo img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+}
+
+.logo span{
+    color:var(--gold2);
+}
+
+.navlinks{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.navlinks a{
+    color:#b9c0c8;
+    font-size:13px;
+    transition:.3s;
+}
+
+.navlinks a:hover{
+    color:var(--gold2);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    padding:145px 0 90px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 25%,rgba(217,164,65,.13),transparent 30%),
+      radial-gradient(circle at 10% 85%,rgba(217,164,65,.06),transparent 25%);
+}
+
+.grid{
+    position:absolute;
+    inset:0;
+    opacity:.15;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:70px 70px;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 15px;
+    border:1px solid rgba(217,164,65,.4);
+    border-radius:50px;
+    color:var(--gold2);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:25px;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    background:var(--gold2);
+    border-radius:50%;
+    box-shadow:0 0 14px var(--gold);
+}
+
+.hero h1{
+    font-size:clamp(48px,7vw,88px);
+    line-height:.98;
+    letter-spacing:-4px;
+    max-width:850px;
+}
+
+.hero h1 span{
+    color:var(--gold2);
+    font-family:"Playfair Display",serif;
+    font-style:italic;
+}
+
+.subtitle{
+    margin-top:28px;
+    max-width:690px;
+    color:#aeb6c0;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    margin-top:35px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 22px;
+    border-radius:7px;
+    font-size:13px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.gold{
+    background:var(--gold);
+    color:#111;
+}
+
+.gold:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 35px rgba(217,164,65,.2);
+}
+
+.dark-btn{
+    border:1px solid var(--line);
+    color:white;
+}
+
+.dark-btn:hover{
+    border-color:var(--gold);
+    color:var(--gold2);
+}
+
+.hero-card{
+    position:absolute;
+    right:5%;
+    bottom:15%;
+    width:260px;
+    padding:25px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:rgba(17,22,29,.7);
+    backdrop-filter:blur(15px);
+}
+
+.hero-card small{
+    color:var(--gold2);
+    letter-spacing:2px;
+    font-size:10px;
+}
+
+.hero-card h3{
+    margin:12px 0 6px;
+    font-size:21px;
+}
+
+.hero-card p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* SECTION */
+
+section{
+    padding:105px 0;
+}
+
+.section-head{
+    margin-bottom:50px;
+}
+
+.kicker{
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:3px;
+    font-weight:800;
+}
+
+.section-head h2{
+    margin-top:10px;
+    font-size:44px;
+    letter-spacing:-1.5px;
+}
+
+.section-head p{
+    max-width:650px;
+    color:var(--muted);
+    margin-top:12px;
+    line-height:1.8;
+}
+
+/* ABOUT */
+
+.about{
+    background:var(--dark2);
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:65px;
+    align-items:center;
+}
+
+.about-text{
+    color:#aab2bc;
+    line-height:1.9;
+    font-size:15px;
+}
+
+.about-text p{
+    margin-bottom:20px;
+}
+
+.highlight{
+    color:var(--gold2);
+}
+
+.info-box{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px;
+    background:linear-gradient(145deg,#131920,#0b0e12);
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:17px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.info-row:last-child{
+    border-bottom:0;
+}
+
+.info-row span:first-child{
+    color:#707984;
+    font-size:12px;
+}
+
+.info-row span:last-child{
+    text-align:right;
+    color:#e4e7eb;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:45px;
+}
+
+.stat{
+    padding:27px 15px;
+    text-align:center;
+    border:1px solid var(--line);
+    background:#0b0f14;
+    border-radius:13px;
+}
+
+.stat strong{
+    display:block;
+    color:var(--gold2);
+    font-size:33px;
+}
+
+.stat span{
+    display:block;
+    margin-top:5px;
+    color:#78818c;
+    font-size:11px;
+}
+
+/* EXPERTISE */
+
+.expertise-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.expertise{
+    padding:30px;
+    border:1px solid var(--line);
+    background:#0d1217;
+    border-radius:16px;
+    transition:.35s;
+}
+
+.expertise:hover{
+    transform:translateY(-6px);
+    border-color:rgba(217,164,65,.6);
+}
+
+.number{
+    color:var(--gold);
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.expertise h3{
+    margin:18px 0 10px;
+    font-size:18px;
+}
+
+.expertise p{
+    color:#7f8994;
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* EXPERIENCE */
+
+.experience{
+    background:var(--dark2);
+}
+
+.timeline{
+    position:relative;
+    max-width:900px;
+}
+
+.timeline:before{
+    content:"";
+    position:absolute;
+    left:12px;
+    top:5px;
+    bottom:5px;
+    width:1px;
+    background:linear-gradient(var(--gold),transparent);
+}
+
+.timeline-item{
+    position:relative;
+    padding-left:55px;
+    margin-bottom:45px;
+}
+
+.timeline-dot{
+    position:absolute;
+    left:6px;
+    top:3px;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 20px rgba(217,164,65,.45);
+}
+
+.timeline-item small{
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.timeline-item h3{
+    margin:9px 0;
+    font-size:22px;
+}
+
+.timeline-item p{
+    color:#8e98a4;
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* GLOBAL */
+
+.global{
+    text-align:center;
+    background:
+      radial-gradient(circle at center,rgba(217,164,65,.09),transparent 45%);
+}
+
+.global-box{
+    padding:70px 30px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:#0b0f14;
+}
+
+.global-box .world{
+    font-size:58px;
+    margin-bottom:18px;
+}
+
+.global-box h2{
+    font-size:42px;
+}
+
+.global-box h2 span{
+    color:var(--gold2);
+}
+
+.global-box p{
+    max-width:650px;
+    margin:18px auto 0;
+    color:#89939e;
+    line-height:1.8;
+}
+
+/* PROJECT MANAGEMENT */
+
+.process{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.process-card{
+    padding:30px 24px;
+    border-top:2px solid var(--gold);
+    background:#0d1217;
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+.process-card span{
+    color:var(--gold);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+.process-card h3{
+    margin:17px 0 10px;
+}
+
+.process-card p{
+    color:#7e8893;
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* CONTACT */
+
+.contact{
+    background:var(--dark2);
+}
+
+.contact-card{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    padding:55px;
+    border-radius:22px;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(circle at 90% 10%,rgba(217,164,65,.1),transparent 35%),
+      #0b0f14;
+}
+
+.contact-card h2{
+    font-size:43px;
+    line-height:1.1;
+}
+
+.contact-card h2 span{
+    color:var(--gold2);
+}
+
+.contact-card > div > p{
+    margin-top:18px;
+    color:#89939e;
+    line-height:1.8;
+}
+
+.contact-details{
+    display:grid;
+    gap:12px;
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:18px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#0f141a;
+}
+
+.contact-icon{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:9px;
+    background:rgba(217,164,65,.1);
+    color:var(--gold2);
+}
+
+.contact-item small{
+    color:#69737e;
+    display:block;
+    font-size:10px;
+    margin-bottom:3px;
+}
+
+.contact-item strong{
+    font-size:13px;
+}
+
+/* FOOTER */
+
+footer{
+    padding:30px 0;
+    text-align:center;
+    border-top:1px solid var(--line);
+    color:#606a75;
+    font-size:11px;
+}
+
+footer span{
+    color:var(--gold2);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .navlinks{
+        display:none;
+    }
+
+    .hero-card{
+        display:none;
+    }
+
+    .about-grid,
+    .contact-card{
+        grid-template-columns:1fr;
+    }
+
+    .expertise-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .process{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:75px 0;
+    }
+
+    .hero{
+        padding-top:125px;
+    }
+
+    .hero h1{
+        font-size:49px;
+        letter-spacing:-2px;
+    }
+
+    .subtitle{
+        font-size:14px;
+    }
+
+    .section-head h2{
+        font-size:34px;
+    }
+
+    .expertise-grid,
+    .process{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .contact-card{
+        padding:30px 22px;
+    }
+
+    .contact-card h2{
+        font-size:34px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-  <nav>
-    <div class="nav-inner">
+<!-- NAVBAR -->
+<nav>
+<div class="container nav">
 
-      <a href="#home" class="brand">
-        <img src="logo.png" alt="Logo">
-        <span>YOUR BOSS NAME</span>
-      </a>
+<a class="logo" href="#home">
+<img src="logo.png" alt="Rakesh Yadav Logo">
+<span>RY</span>
+</a>
 
-      <ul class="menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#expertise">Expertise</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#process">Approach</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<ul class="navlinks">
+<li><a href="#about">PROFILE</a></li>
+<li><a href="#expertise">EXPERTISE</a></li>
+<li><a href="#experience">EXPERIENCE</a></li>
+<li><a href="#global">GLOBAL</a></li>
+<li><a href="#contact">CONTACT</a></li>
+</ul>
 
-    </div>
-  </nav>
-
-
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-
-      <div class="tag">CIVIL ENGINEERING • PROJECT MANAGEMENT</div>
-
-      <h1>
-        Building Ideas.<br>
-        <span>Creating Excellence.</span>
-      </h1>
-
-      <p>
-        Professional Civil Engineer & Project Manager focused on
-        quality construction, efficient execution, safety and
-        successful project delivery.
-      </p>
-
-      <div class="buttons">
-        <a href="#projects" class="btn primary">Explore Projects</a>
-        <a href="#contact" class="btn outline">Get In Touch</a>
-      </div>
-
-    </div>
-  </section>
+</div>
+</nav>
 
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="container">
+<!-- HERO -->
+<section class="hero" id="home">
 
-      <div class="section-title">
-        <small>ABOUT</small>
-        <h2>Professional Leadership</h2>
-      </div>
+<div class="grid"></div>
 
-      <div class="about-grid">
+<div class="container hero-content">
 
-        <div class="about-card">
-          <p>
-            With a strong focus on engineering excellence and project
-            execution, I manage construction activities from planning
-            to completion while maintaining quality, safety and
-            efficiency at every stage.
-          </p>
+<div class="badge">
+<div class="dot"></div>
+15+ YEARS OF PROFESSIONAL EXPERIENCE
+</div>
 
-          <p>
-            My approach combines technical knowledge, site coordination,
-            team leadership and practical problem solving to deliver
-            projects successfully.
-          </p>
+<h1>
+Rakesh<br>
+<span>Yadav.</span>
+</h1>
 
-          <div class="signature">
-            — YOUR BOSS NAME
-          </div>
-        </div>
+<p class="subtitle">
+Manager in Civil Engineering & Project Management at
+<strong>APAR Industries Limited</strong>, with extensive
+experience in construction management, project coordination,
+site execution and international project responsibilities.
+</p>
 
-        <div>
-          <h3 style="font-size:28px;margin-bottom:15px;">
-            Turning Plans Into Reality
-          </h3>
+<div class="hero-buttons">
+<a href="#about" class="btn gold">EXPLORE PROFILE</a>
+<a href="#contact" class="btn dark-btn">CONTACT RAKESH</a>
+</div>
 
-          <p style="color:#919aa4;">
-            Every successful project starts with proper planning,
-            strong coordination and disciplined execution. From
-            drawings and schedules to site supervision and final
-            delivery, every detail matters.
-          </p>
+</div>
 
-          <div class="stats">
-            <div class="stat">
-              <strong>10+</strong>
-              <span>Years Experience</span>
-            </div>
+<div class="hero-card">
+<small>CURRENT ROLE</small>
+<h3>Manager</h3>
+<p>APAR Industries Limited<br>
+Athola Unit-III, Silvassa</p>
+</div>
 
-            <div class="stat">
-              <strong>50+</strong>
-              <span>Projects Managed</span>
-            </div>
-
-            <div class="stat">
-              <strong>100%</strong>
-              <span>Commitment</span>
-            </div>
-
-            <div class="stat">
-              <strong>24/7</strong>
-              <span>Project Focus</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
+</section>
 
 
-  <!-- EXPERTISE -->
-  <section id="expertise">
-    <div class="container">
+<!-- PROFILE -->
+<section class="about" id="about">
+<div class="container">
 
-      <div class="section-title">
-        <small>EXPERTISE</small>
-        <h2>What I Do</h2>
-        <p>
-          Professional expertise across construction management
-          and civil engineering operations.
-        </p>
-      </div>
+<div class="section-head">
+<div class="kicker">PROFESSIONAL PROFILE</div>
+<h2>Engineering With Purpose.</h2>
+<p>
+Strong technical leadership combined with disciplined project
+management and execution.
+</p>
+</div>
 
-      <div class="expertise-grid">
+<div class="about-grid">
 
-        <div class="expertise">
-          <div class="icon">🏗️</div>
-          <h3>Project Management</h3>
-          <p>
-            Complete project coordination, planning, execution,
-            monitoring and delivery.
-          </p>
-        </div>
+<div class="about-text">
 
-        <div class="
+<p>
+<strong class="highlight">Rakesh Yadav</strong> is an experienced
+engineering professional with more than <strong>15 years</strong>
+of industry experience, currently working as a Manager with
+<strong>APAR Industries Limited</strong>.
+</p>
+
+<p>
+Based at APAR's <strong>Athola Unit-III, Silvassa</strong>, his
+professional responsibilities involve project coordination,
+engineering execution, site management, planning and ensuring
+smooth delivery of critical work.
+</p>
+
+<p>
+With exposure to international requirements and
+<strong class="highlight">USA-related project responsibilities</strong>,
+his approach combines technical understanding, practical site
+experience and strong coordination across teams.
+</p>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-row">
+<span>NAME</span>
+<span>Rakesh Yadav</span>
+</div>
+
+<div class="info-row">
+<span>DESIGNATION</span>
+<span>Manager</span>
+</div>
+
+<div class="info-row">
+<span>ORGANIZATION</span>
+<span>APAR Industries Limited</span>
+</div>
+
+<div class="info-row">
+<span>LOCATION</span>
+<span>Athola Unit-III, Silvassa</span>
+</div>
+
+<div class="info-row">
+<span>EXPERIENCE</span>
+<span>15+ Years</span>
+</div>
+
+<div class="info-row">
+<span>FOCUS</span>
+<span>Projects & Engineering</span>
+</div>
+
+</div>
+
+</div>
+
+
+<div class="stats">
+
+<div class="stat">
+<strong>15+</strong>
+<span>YEARS EXPERIENCE</span>
+</div>
+
+<div class="stat">
+<strong>01</strong>
+<span>GLOBAL FOCUS</span>
+</div>
+
+<div class="stat">
+<strong>360°</strong>
+<span>PROJECT MANAGEMENT</span>
+</div>
+
+<div class="stat">
+<strong>100%</strong>
+<span>PROFESSIONAL COMMITMENT</span>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- EXPERTISE -->
+<section id="expertise">
+<div class="container">
+
+<div class="section-head">
+<div class="kicker">CORE EXPERTISE</div>
+<h2>What Defines His Work.</h2>
+<p>
+A professional approach built around planning, execution,
+coordination, quality and leadership.
+</p>
+</div>
+
+<div class="expertise-grid">
+
+<div class="expertise">
+<div class="number">01 / MANAGEMENT</div>
+<h3>Project Management</h3>
+<p>
+Planning, coordination, monitoring and execution of
+engineering and construction activities.
+</p>
+</div>
+
+<div class="expertise">
+<div class="number">02 / ENGINEERING</div>
+<h3>Civil Engineering</h3>
+<p>
+Technical understanding of civil works, site requirements
+and engineering execution.
+</p>
+</div>
+
+<div class="expertise">
+<div class="number">03 / SITE</div>
+<h3>Site Management</h3>
+<p>
+Effective coordination of site activities, teams, resources
+and contractors.
+</p>
+</div>
+
+<div class="expertise">
+<div class="number">04 / PLANNING</div>
+<h3>Planning & Scheduling</h3>
+<p>
+Structured planning to maintain project timelines,
+resources and execution priorities.
+</p>
+</div>
+
+<div class="expertise">
+<div class="number">05 / QUALITY</div>
+<h3>Quality & Compliance</h3>
+<p>
+Maintaining professional standards and ensuring work
+is delivered with attention to quality.
+</p>
+</div>
+
+<div class="expertise">
+<div class="number">06 / LEADERSHIP</div>
+<h3>Team Leadership</h3>
+<p>
+Leading multidisciplinary teams through clear communication,
+coordination and practical decision-making.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+<div class="container">
+
+<div class="section-head">
+<div class="kicker">CAREER JOURNEY</div>
+<h2>15+ Years of Experience.</h2>
+<p>
+Experience shaped by engineering, site execution, management
+and increasingly global project responsibilities.
+</p>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<small>15+ YEARS • PROFESSIONAL EXPERIENCE</small>
+<h3>Engineering & Project Management</h3>
+<p>
+Built extensive experience across civil engineering,
+project execution, coordination and management, developing
+a practical understanding of complex industrial environments.
+</p>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<small>APAR INDUSTRIES LIMITED</small>
+<h3>Manager — Civil Engineering & Projects</h3>
+<p>
+Managing engineering and project-related responsibilities
+at APAR Industries' Athola Unit-III, Silvassa, with focus
+on planning, coordination, execution and site management.
+</p>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<small>GLOBAL RESPONSIBILITY</small>
+<h3>USA / International Project Focus</h3>
+<p>
+Supporting and overseeing work connected with international
+requirements, with a current focus involving USA-related
+project responsibilities.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- GLOBAL -->
+<section class="global" id="global">
+<div class="container">
+
+<div class="global-box">
+
+<div class="world">🌎</div>
+
+<div class="kicker">GLOBAL PROJECT OUTLOOK</div>
+
+<h2>From <span>Silvassa</span> to the World.</h2>
+
+<p>
+Engineering leadership that combines local execution with
+international project requirements. Rakesh's current professional
+focus includes USA-related responsibilities, bringing a global
+perspective to project planning, coordination and delivery.
+</p>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- MANAGEMENT PROCESS -->
+<section>
+<div class="container">
+
+<div class="section-head">
+<div class="kicker">PROJECT APPROACH</div>
+<h2>From Planning to Delivery.</h2>
+<p>
+A structured management approach designed to keep projects
+organized, efficient and professionally executed.
+</p>
+</div>
+
+<div class="process">
+
+<div class="process-card">
+<span>01 — PLAN</span>
+<h3>Project Planning</h3>
+<p>
+Understand requirements, define priorities and establish
+a clear execution roadmap.
+</p>
+</div>
+
+<div class="process-card">
+<span>02 — COORDINATE</span>
+<h3>Team Coordination</h3>
+<p>
+Align teams, contractors, resources and stakeholders
+around project objectives.
+</p>
+</div>
+
+<div class="process-card">
+<span>03 — EXECUTE</span>
+<h3>Site Execution</h3>
+<p>
+Monitor work progress, resolve practical challenges and
+maintain execution discipline.
+</p>
+</div>
+
+<div class="process-card">
+<span>04 — DELIVER</span>
+<h3>Project Delivery</h3>
+<p>
+Drive completion with attention to quality, timelines,
+safety and professional standards.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+
+<div class="contact-card">
+
+<div>
+<div class="kicker">GET IN TOUCH</div>
+
+<h2>
+Let's Discuss<br>
+<span>Your Next Project.</span>
+</h2>
+
+<p>
+For professional communication and project-related
+discussions, connect directly with Rakesh Yadav.
+</p>
+
+<div class="hero-buttons">
+<a class="btn gold" href="tel:7574802610">
+CALL NOW
+</a>
+
+<a class="btn dark-btn"
+href="https://wa.me/917574802610"
+target="_blank">
+WHATSAPP
+</a>
+</div>
+</div>
+
+
+<div class="contact-details">
+
+<div class="contact-item">
+<div class="contact-icon">☎</div>
+<div>
+<small>PHONE</small>
+<strong>+91 75748 02610</strong>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">✉</div>
+<div>
+<small>EMAIL</small>
+<strong>Rakesh.yadav@apar.com</strong>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">⌂</div>
+<div>
+<small>WORK LOCATION</small>
+<strong>APAR Industries — Athola Unit-III, Silvassa</strong>
+</div>
+</div>
+
+<div class="contact-item">
+<div class="contact-icon">◉</div>
+<div>
+<small>PROFESSIONAL FOCUS</small>
+<strong>Civil Engineering • Projects • USA</strong>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<footer>
+<div class="container">
+© 2026 <span>Rakesh Yadav</span> —
+Manager, Civil Engineering & Project Management.
+</div>
+</footer>
+
+</body>
+</html>
