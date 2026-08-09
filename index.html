@@ -1,182 +1,610 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Day Trader Telugu</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ✅ Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
+  <title>YOUR BOSS NAME | Civil Engineer & Project Manager</title>
 
-fbq('init', '1504854344575594'); 
-fbq('track', 'PageView');
-</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-<noscript>
-<img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1504854344575594&ev=PageView&noscript=1"/>
-</noscript>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0f14;
+      color: #fff;
+      line-height: 1.6;
+    }
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0;}
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-body{
-font-family:Arial;
-background:linear-gradient(135deg,#020617,#0f172a);
-color:white;
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
-}
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11,15,20,.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
 
-.container{
-width:380px;
-background:#111827;
-border-radius:25px;
-padding:30px;
-text-align:center;
-box-shadow:0 10px 40px rgba(0,0,0,0.8);
-}
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      height: 78px;
+      padding: 0 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-.logo{
-width:110px;
-height:110px;
-border-radius:100px;
-margin-bottom:15px;
-animation:float 3s ease-in-out infinite;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
 
-@keyframes float{
-0%{transform:translateY(0)}
-50%{transform:translateY(-12px)}
-100%{transform:translateY(0)}
-}
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
 
-h1{font-size:26px;margin-bottom:5px;}
+    .menu {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
 
-.badge{
-background:linear-gradient(45deg,#ff512f,#ff9966);
-padding:12px 20px;
-border-radius:30px;
-display:inline-block;
-margin:15px 0;
-font-weight:bold;
-}
+    .menu a {
+      color: #d7d7d7;
+      font-size: 14px;
+      transition: .3s;
+    }
 
-.telegram-btn{
-display:block;
-margin:20px 0;
-padding:18px;
-border-radius:50px;
-background:linear-gradient(90deg,#00c6ff,#0072ff);
-color:white;
-font-weight:bold;
-font-size:18px;
-text-decoration:none;
-animation:glow 1.5s infinite;
-}
+    .menu a:hover {
+      color: #f5b942;
+    }
 
-@keyframes glow{
-0%{box-shadow:0 0 5px #00c6ff;}
-50%{box-shadow:0 0 25px #00c6ff;}
-100%{box-shadow:0 0 5px #00c6ff;}
-}
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 150px 25px 80px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(7,10,14,.98), rgba(7,10,14,.72)),
+        radial-gradient(circle at 80% 30%, #493914, transparent 35%);
+      position: relative;
+      overflow: hidden;
+    }
 
-.text{margin-top:15px;line-height:1.7;font-size:16px;}
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -180px;
+      bottom: -220px;
+      border: 1px solid rgba(245,185,66,.25);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 70px rgba(245,185,66,.03),
+        0 0 0 140px rgba(245,185,66,.02);
+    }
 
-.highlight{color:#ff6b6b;font-weight:bold;}
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
 
-.profit{
-color:#ffd700;
-font-size:20px;
-margin:20px 0;
-font-weight:bold;
-}
+    .tag {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 1px solid rgba(245,185,66,.4);
+      color: #f5b942;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 22px;
+    }
 
-.features{
-margin-top:10px;
-text-align:left;
-line-height:2;
-font-size:15px;
-}
+    h1 {
+      font-size: clamp(48px, 7vw, 88px);
+      line-height: 1;
+      max-width: 900px;
+      margin-bottom: 25px;
+    }
 
-.dm-btn{
-display:block;
-margin-top:20px;
-padding:16px;
-border-radius:40px;
-background:linear-gradient(90deg,#22c55e,#16a34a);
-color:white;
-font-weight:bold;
-text-decoration:none;
-}
+    h1 span {
+      color: #f5b942;
+    }
 
-.footer{
-margin-top:20px;
-font-size:13px;
-color:#9ca3af;
-}
-</style>
+    .hero p {
+      max-width: 650px;
+      color: #b9c0c8;
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 25px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      transition: .3s;
+      display: inline-block;
+    }
+
+    .primary {
+      background: #f5b942;
+      color: #101010;
+    }
+
+    .primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245,185,66,.2);
+    }
+
+    .outline {
+      border: 1px solid #39414b;
+      color: #fff;
+    }
+
+    .outline:hover {
+      border-color: #f5b942;
+      color: #f5b942;
+    }
+
+    /* COMMON */
+    section {
+      padding: 100px 25px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-title {
+      margin-bottom: 50px;
+    }
+
+    .section-title small {
+      color: #f5b942;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .section-title h2 {
+      font-size: 42px;
+      margin-top: 8px;
+    }
+
+    .section-title p {
+      color: #929aa3;
+      max-width: 650px;
+      margin-top: 10px;
+    }
+
+    /* ABOUT */
+    .about {
+      background: #10151b;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-card {
+      border: 1px solid #242b33;
+      background: #0c1116;
+      padding: 40px;
+      border-radius: 18px;
+      position: relative;
+    }
+
+    .about-card:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 25px;
+      height: 70px;
+      width: 4px;
+      background: #f5b942;
+    }
+
+    .about-card p {
+      color: #aeb6bf;
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      color: #f5b942;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .stat {
+      background: #111820;
+      border: 1px solid #252e38;
+      padding: 28px 20px;
+      text-align: center;
+      border-radius: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 35px;
+      color: #f5b942;
+    }
+
+    .stat span {
+      color: #89929d;
+      font-size: 13px;
+    }
+
+    /* EXPERTISE */
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .expertise {
+      padding: 32px;
+      background: #11161c;
+      border: 1px solid #242c34;
+      border-radius: 16px;
+      transition: .3s;
+    }
+
+    .expertise:hover {
+      transform: translateY(-7px);
+      border-color: #f5b942;
+    }
+
+    .icon {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .expertise h3 {
+      margin-bottom: 10px;
+    }
+
+    .expertise p {
+      color: #89929c;
+      font-size: 14px;
+    }
+
+    /* PROJECTS */
+    .projects {
+      background: #10151b;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 22px;
+    }
+
+    .project {
+      min-height: 290px;
+      border-radius: 17px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid #293039;
+      background:
+        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)),
+        linear-gradient(135deg,#27313b,#11161c);
+      display: flex;
+      align-items: flex-end;
+      padding: 25px;
+    }
+
+    .project:nth-child(2) {
+      background:
+        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)),
+        linear-gradient(135deg,#3c3527,#11161c);
+    }
+
+    .project:nth-child(3) {
+      background:
+        linear-gradient(180deg, transparent 25%, rgba(0,0,0,.9)),
+        linear-gradient(135deg,#293a36,#11161c);
+    }
+
+    .project h3 {
+      margin-bottom: 5px;
+    }
+
+    .project p {
+      color: #adb4bb;
+      font-size: 13px;
+    }
+
+    /* PROCESS */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 20px;
+    }
+
+    .step {
+      border-top: 2px solid #f5b942;
+      padding-top: 20px;
+    }
+
+    .step-number {
+      color: #f5b942;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .step h3 {
+      margin: 10px 0;
+    }
+
+    .step p {
+      color: #8f98a2;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: #10151b;
+    }
+
+    .contact-box {
+      border: 1px solid #2a323b;
+      border-radius: 20px;
+      padding: 55px;
+      background: linear-gradient(135deg,#141b22,#0d1217);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .contact-box h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .contact-box p {
+      color: #9099a2;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 30px 25px;
+      background: #080b0f;
+      border-top: 1px solid #1d232a;
+      text-align: center;
+      color: #69727c;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+    @media(max-width: 800px) {
+      .menu {
+        display: none;
+      }
+
+      .about-grid,
+      .expertise-grid,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .process {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px;
+      }
+
+      .contact-box h2 {
+        font-size: 30px;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .stats,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 75px 20px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
 
-<img src="logo.png" class="logo">
+      <a href="#home" class="brand">
+        <img src="logo.png" alt="Logo">
+        <span>YOUR BOSS NAME</span>
+      </a>
 
-<h1>📈 Day Trader తెలుగు</h1>
-<div>💸🏆</div>
+      <ul class="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-<div class="badge">🚀 17+ సంవత్సరాల ట్రేడింగ్ అనుభవం</div>
+    </div>
+  </nav>
 
-<div>👇👇👇</div>
 
-<!-- MAIN TELEGRAM -->
-<a class="telegram-btn" href="https://t.me/+Sj2_CV1i9-YyNWU1" target="_blank"
-onclick="fbq('track','Lead');">
-JOIN TELEGRAM CHANNEL
-</a>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
 
-<div class="text">
-మీరు ట్రేడింగ్ ద్వారా డబ్బు సంపాదించాలనుకుంటున్నారా?<br><br>
-<span class="highlight">
-అయితే పై టెలిగ్రామ్ బటన్ పై క్లిక్ చేయండి 🚀
-</span>
-</div>
+      <div class="tag">CIVIL ENGINEERING • PROJECT MANAGEMENT</div>
 
-<div class="profit">
-💎 DAILY PROFIT GUARANTEE 💎
-</div>
+      <h1>
+        Building Ideas.<br>
+        <span>Creating Excellence.</span>
+      </h1>
 
-<div class="features">
-📊 మా పోర్ట్‌ఫోలియో నుండి లైవ్ ట్రేడ్స్<br>
-🔥 ప్రొఫెషనల్స్ వాడే సిగ్నల్స్<br>
-💯 హై అక్యూరసీ & కన్సిస్టెన్సీ<br>
-⚡ రియల్ టైమ్ అప్డేట్స్
-</div>
+      <p>
+        Professional Civil Engineer & Project Manager focused on
+        quality construction, efficient execution, safety and
+        successful project delivery.
+      </p>
 
-<!-- 🔥 UPDATED DM LINK -->
-<a class="dm-btn" href="https://t.me/+jE7sEbzR23gwM2U1" target="_blank"
-onclick="fbq('track','Contact');">
-👉 Meta Ads Setup కోసం DM చేయండి  
-<br> Kunal Ads Agency
-</a>
+      <div class="buttons">
+        <a href="#projects" class="btn primary">Explore Projects</a>
+        <a href="#contact" class="btn outline">Get In Touch</a>
+      </div>
 
-<div class="footer">
-©️ 2026 Day Trader Telugu - All rights reserved
-</div>
+    </div>
+  </section>
 
-</div>
 
-</body>
-</html>
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+
+      <div class="section-title">
+        <small>ABOUT</small>
+        <h2>Professional Leadership</h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-card">
+          <p>
+            With a strong focus on engineering excellence and project
+            execution, I manage construction activities from planning
+            to completion while maintaining quality, safety and
+            efficiency at every stage.
+          </p>
+
+          <p>
+            My approach combines technical knowledge, site coordination,
+            team leadership and practical problem solving to deliver
+            projects successfully.
+          </p>
+
+          <div class="signature">
+            — YOUR BOSS NAME
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:28px;margin-bottom:15px;">
+            Turning Plans Into Reality
+          </h3>
+
+          <p style="color:#919aa4;">
+            Every successful project starts with proper planning,
+            strong coordination and disciplined execution. From
+            drawings and schedules to site supervision and final
+            delivery, every detail matters.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>10+</strong>
+              <span>Years Experience</span>
+            </div>
+
+            <div class="stat">
+              <strong>50+</strong>
+              <span>Projects Managed</span>
+            </div>
+
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Commitment</span>
+            </div>
+
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>Project Focus</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EXPERTISE -->
+  <section id="expertise">
+    <div class="container">
+
+      <div class="section-title">
+        <small>EXPERTISE</small>
+        <h2>What I Do</h2>
+        <p>
+          Professional expertise across construction management
+          and civil engineering operations.
+        </p>
+      </div>
+
+      <div class="expertise-grid">
+
+        <div class="expertise">
+          <div class="icon">🏗️</div>
+          <h3>Project Management</h3>
+          <p>
+            Complete project coordination, planning, execution,
+            monitoring and delivery.
+          </p>
+        </div>
+
+        <div class="
